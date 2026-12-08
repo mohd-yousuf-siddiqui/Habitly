@@ -7,13 +7,13 @@
 </head>
 <body>
     <header>
-        <h1>Habitly.</h1>
-        <p>Tuesday, 1 December 2026</p>
-        <button>Toggle</button>
+        <h1>Habitly<span>.</span></h1>
+        <p class="date">Tuesday, 1 December 2026</p>
+        <button class="theme-button">Toggle</button>
     </header>
 
     <main>
-        <section>
+        <section class="quote-card">
             <h2>
                 "I Am Certainly Not One Of Those Who Need To Be Prodded. In Fact, If Anything, I Am The Prod,"</h2>
                 <p>
@@ -21,9 +21,46 @@
                 </p>
         </section>
 
-        <section>
-            
+        <section class="stats">
+            <div class="stat-card">
+                <h2>0/6</h2>
+                <p>Done today</p>
+            </div>
+            <div class="stat-card">
+                <h2>0 days</h2>
+                <p>Best streak</p>
+            </div>
+            <div class="stat-card">
+                <h2>0%</h2>
+                <p>Week Rate</p>
+            </div>
+
         </section>
+
+        <section class="add-habit">
+
+            <h3>Add a habit</h3>
+
+            <form class="habit-form">
+                <input type="text" placeholder="e.g. Stretch fo 10 minutes">
+                <button type="submit">Add Habit</button>
+            </form>
+
+            <div class="habit-icons">
+                <button>💧</button>
+                <button>📚</button>
+                <button>🏃</button>
+                <button>🧘</button>
+                <button>💻</button>
+                <button>🥗</button>
+                <button>😴</button>
+                <button>✍️</button>
+            </div>
+
+        </section>
+
+
+
     </main>
 
 </body>
