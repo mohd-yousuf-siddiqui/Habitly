@@ -6,13 +6,13 @@
     <title>Habitly</title>
 </head>
 <body>
-    <header>
+  <div class="container">
+    <header class="header">
         <h1>Habitly<span>.</span></h1>
         <p class="date">Tuesday, 1 December 2026</p>
         <button class="theme-button">Toggle</button>
     </header>
 
-    <main>
         <section class="quote-card">
             <h2>
                 "I Am Certainly Not One Of Those Who Need To Be Prodded. In Fact, If Anything, I Am The Prod,"</h2>
@@ -59,9 +59,167 @@
 
         </section>
 
+        <section class="weekly-progress">
+            <h3>This week</h3>
 
+            <div class="week-chart">
 
-    </main>
+                <div class="day">
+                    <span>56%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 100%;"></div>
+                    </div>
+                    <p>Mon</p>
+                </div>
+
+                <div class="day">
+                    <span>95%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 100%;"></div>
+                    </div>
+                    <p>Tue</p>
+                </div>
+
+                <div class="day">
+                    <span>80%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 100%;"></div>
+                    </div>
+                    <p>Wed</p>
+                </div>
+
+                <div class="day">
+                    <span>100%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 100%;"></div>
+                    </div>
+                    <p>Thu</p>
+                </div>
+
+                <div class="day">
+                    <span>48%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 100%;"></div>
+                    </div>
+                    <p>Fri</p>
+                </div>
+
+                <div class="day">
+                    <span>67%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 100%;"></div>
+                    </div>
+                    <p>Sat</p>
+                </div>
+
+                <div class="day">
+                    <span>27%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 100%;"></div>
+                    </div>
+                    <p>Sun</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="habits-selection">
+
+            <div class="habits-header">
+                <h3>Your habits</h3>
+
+                <div class="filters">
+                    <button class="active">All</button>
+                    <button>Done Today</button>
+                    <button>Pending</button>
+                </div>
+            </div>
+
+            <div class="habits-grid">
+
+                <article class="habit-card completed">
+                    <div class="habit-info">
+                        <div class="habit-icon">💧</div>
+                        <div>
+                            <h3>Drink water</h3>
+                            <p>>🔥 7 day streak</p>
+                        </div>
+                        <button class="delete-button">🗑</button>
+                    </div>
+                    <button class="done-button">✓ &nbsp; Mark as done></button>
+                </article>
+                
+                <article class="habit-card completed">
+                    <div class="habit-info">
+                        <div class="habit-icon">📚</div>
+                        <div>
+                            <h3>Read 20 pages</h3>
+                            <p>>🔥 0 day streak</p>
+                        </div>
+                        <button class="delete-button">🗑</button>
+                    </div>
+                    <button class="done-button">✓ &nbsp; Mark as done></button>
+                </article>
+
+                <article class="habit-card completed">
+                    <div class="habit-info">
+                        <div class="habit-icon">🏃</div>
+                        <div>
+                            <h3>Morning run</h3>
+                            <p>>🔥 5 day streak</p>
+                        </div>
+                        <button class="delete-button">🗑</button>
+                    </div>
+                    <button class="done-button">✓ &nbsp; Mark as done></button>
+                </article>
+
+                <article class="habit-card completed">
+                    <div class="habit-info">
+                        <div class="habit-icon">🧘</div>
+                        <div>
+                            <h3>Meditate</h3>
+                            <p>>🔥 0 day streak</p>
+                        </div>
+                        <button class="delete-button">🗑</button>
+                    </div>
+                    <button class="done-button">✓ &nbsp; Mark as done></button>
+                </article>
+
+                <article class="habit-card completed">
+                    <div class="habit-info">
+                        <div class="habit-icon">💻</div>
+                        <div>
+                            <h3>Code for 1 hour</h3>
+                            <p>>🔥 7 day streak</p>
+                        </div>
+                        <button class="delete-button">🗑</button>
+                    </div>
+                    <button class="done-button">✓ &nbsp; Mark as done></button>
+                </article>
+
+                <article class="habit-card completed">
+                    <div class="habit-info">
+                        <div class="habit-icon">📚</div>
+                        <div>
+                            <h3>7</h3>
+                            <p>>🔥 0 day streak</p>
+                        </div>
+                        <button class="delete-button">🗑</button>
+                    </div>
+                    <button class="done-button">✓ &nbsp; Mark as done></button>
+                </article>
+
+            </div>
+
+        </section>
+
+    <footer>
+        <p>
+            Built with the CodGen Frontend Internship |
+            <a href="https://codgen.in">codgen.in</a>
+        </p>
+    </footer>
+  </div>
 
 </body>
 </html>
