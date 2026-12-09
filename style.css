@@ -11,3 +11,56 @@ body{
     min-height: 100vh;
 }
 
+.container{
+    width: 100%;
+    min-width: 1024px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.header h1{
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.header h1 span{
+    color: #12b8a6;
+}
+
+.date{
+    color: #7ea1cc;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+button{
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    color: #e8f0ff;
+}
+
+.theme-button{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #0d203b;
+    border: 1px solid #203b5e;
+    font-size: 17px;
+}
+
+.quote-card{
+    background-color: linear-gradient(120deg, #102d4e, #153e67);
+    border: 1px solid #153e67;
+    border-radius: 15px;
+    padding: 28px;
+    margin-bottom: 20px;
+}
