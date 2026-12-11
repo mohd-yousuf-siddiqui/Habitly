@@ -1,0 +1,10 @@
+const habitForm = document.querySelector(".habit-form");
+const habitInput = habitForm.querySelector("input");
+const habitsGrid = document.querySelector(".habits-grid");
+const doneToday = document.querySelector(".stats .stat-card:first-child h2");
+const dateElement = document.querySelector(".date");
+const quoteHeading = document.querySelector(".quote-card h2");
+const quoteAuthor = document.querySelector(".quote-card p");
+const emojiButtons = document.querySelectorAll(".habit-icons button");
+const filterButtons = document.querySelectorAll(".filters button");
+const STORAGE_KEY = "habitly-"

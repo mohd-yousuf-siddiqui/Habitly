@@ -158,6 +158,27 @@ button{
     color: #6d89ac;
 }
 
+.form-message {
+    color: #ff9b9b;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    background-color: #0d203b;
+    border: 1px solid #1b3c61;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    color: #91b8e8;
+    font-size: 14px;
+}
+
 .habit-form button {
     background-color: #12b8a6;
     color: #071428;
