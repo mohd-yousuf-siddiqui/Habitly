@@ -29,6 +29,18 @@ dateElement.textContent = new Date().toLocaleDateString("en-US", {
     year: "numeric"
 });
 
+const themeButton = document.querySelector(".theme-button");
+
+themeButton.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
+
+    if (document.body.classList.contains("light-theme")) {
+        themeButton.textContent = "🌙";
+    } else {
+        themeButton.textContent = "☀️";
+    }
+});
+
 let habits = loadHabits();
 let selectedEmoji = "💧";
 let currentFilter = "all";

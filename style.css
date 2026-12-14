@@ -14,7 +14,7 @@ body{
 .container {
     width: 100%;
     margin: 0 auto;
-    padding: 32px 16px;
+    padding: 32px 25px;
     box-sizing: border-box;
 }
 
@@ -30,6 +30,7 @@ body{
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 30px;
+    margin-top: 20px;
 }
 
 .header-content{
@@ -39,7 +40,7 @@ body{
 }
 
 .header h1{
-    font-size: 30px;
+    font-size: 35px;
     font-weight: 700;
     letter-spacing: -1px;
 }
@@ -63,12 +64,12 @@ button{
 
 .theme-button{
     margin-left: auto;
-    width: 38px;
-    height: 38px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     background-color: #0d203b;
     border: 1px solid #203b5e;
-    font-size: 17px;
+    font-size: 20px;
 }
 
 .quote-card{
@@ -396,6 +397,171 @@ footer a {
     display: inline-block;
     text-decoration: none;
 }
+
+
+body.light-theme {
+    background-color: #f4f7fb;
+    color: #14243b;
+}
+
+body.light-theme .header h1 {
+    color: #14243b;
+}
+
+body.light-theme .date {
+    color: #64748b;
+}
+
+body.light-theme .theme-button {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #14243b;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+}
+
+body.light-theme .quote-card {
+    background-color: #123456;
+    border-color: #1c4268;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+body.light-theme .quote-card h2 {
+    color: #ffffff;
+}
+
+body.light-theme .quote-card p {
+    color: #12d6c1;
+}
+
+body.light-theme .stat-card,
+body.light-theme .add-habit,
+body.light-theme .weekly-progress,
+body.light-theme .habit-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e8f2;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+}
+
+body.light-theme .stat-card h2,
+body.light-theme .add-habit h3,
+body.light-theme .weekly-progress h3,
+body.light-theme .habits-header h3,
+body.light-theme .habit-info h3 {
+    color: #14243b;
+}
+
+body.light-theme .stat-card p {
+    color: #64748b;
+}
+
+body.light-theme .habit-form input {
+    background-color: #f4f7fb;
+    color: #14243b;
+    border-color: #e0e8f2;
+}
+
+body.light-theme .habit-form input::placeholder {
+    color: #7b8da5;
+}
+
+body.light-theme .habit-form input:focus {
+    border-color: #12b8a6;
+}
+
+body.light-theme .habit-form button {
+    background-color: #12b8a6;
+    color: #071428;
+}
+
+body.light-theme .habit-icons button {
+    background-color: #f4f7fb;
+    border-color: #e0e8f2;
+}
+
+body.light-theme .habit-icons .selected {
+    background-color: #e5f8f5;
+    border: 2px solid #12b8a6;
+}
+
+body.light-theme .bar-container {
+    background-color: #f4f7fb;
+}
+
+body.light-theme .bar {
+    background-color: #a5b9d2;
+}
+
+body.light-theme .active-day .bar {
+    background-color: #12b8a6;
+}
+
+body.light-theme .day span,
+body.light-theme .day p {
+    color: #64748b;
+}
+
+body.light-theme .active-day p {
+    color: #12b8a6;
+}
+
+body.light-theme .filters button {
+    background-color: #ffffff;
+    color: #14243b;
+    border-color: #e0e8f2;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+body.light-theme .filters .active {
+    background-color: #12b8a6;
+    color: #071428;
+    border-color: #12b8a6;
+}
+
+body.light-theme .habit-card.completed {
+    border-color: #12b8a6;
+}
+
+body.light-theme .habit-icon {
+    background-color: #e5f8f5;
+}
+
+body.light-theme .habit-info p {
+    color: #64748b;
+}
+
+body.light-theme .delete-button {
+    color: #64748b;
+}
+
+body.light-theme .done-button {
+    background-color: #12b8a6;
+    color: #071428;
+}
+
+body.light-theme .pending-button {
+    background-color: #f4f7fb;
+    border: 1px solid #dce5f0;
+    color: #14243b;
+}
+
+body.light-theme .empty-state {
+    background-color: #ffffff;
+    border-color: #e0e8f2;
+    color: #64748b;
+}
+
+body.light-theme footer {
+    color: #64748b;
+}
+
+body.light-theme footer a {
+    color: #0d9488;
+}
+
+body.light-theme .form-message {
+    color: #dc2626;
+}
+
 
 @media (max-width: 768px) {
     .container {
