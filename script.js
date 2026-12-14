@@ -92,6 +92,7 @@ function renderHabits() {
     ).length;
 
     doneToday.textContent = `${completedCount}/${habits.length}`;
+    updateStatistics();
 
     let filteredHabits = habits;
 
@@ -323,6 +324,64 @@ async function fetchQuote() {
         quoteHeading.textContent = `"${randomQuote.quote}"`;
         quoteAuthor.textContent = `— ${randomQuote.author}`;
     }
+}
+
+function updateStatistics() {
+    const weekChart = document.querySelector(".week-chart");
+    const days = weekChart.querySelectorAll(".day");
+
+    const todayDate = new Date();
+    const currentDay = (todayDate.getDay() + 6) % 7;
+
+    const monday = new Date(todayDate);
+    monday.setDate(todayDate.getDate() - currentDay);
+
+    let weeklyCompleted = 0;
+    let weeklyPossible = habits.length * (currentDay + 1);
+
+    days.forEach((day, index) => {
+        const chartDate = new Date(monday);
+        chartDate.setDate(monday.getDate() + index);
+
+        const year = chartDate.getFullYear();
+        const month = String(chartDate.getMonth() + 1).padStart(2, "0");
+        const date = String(chartDate.getDate()).padStart(2, "0");
+
+        const dateString = `${year}-${month}-${date}`;
+
+        const completedCount = habits.filter(habit =>
+            habit.completedDates.includes(dateString)
+        ).length;
+
+        const percentage = habits.length > 0
+            ? Math.round((completedCount / habits.length) * 100)
+            : 0;
+
+        const percentageLabel = day.querySelector("span");
+        const bar = day.querySelector(".bar");
+        const dayLabel = day.querySelector("p");
+
+        percentageLabel.textContent = `${percentage}%`;
+        bar.style.height = `${percentage}%`;
+
+        dayLabel.textContent = chartDate.toLocaleDateString("en-US", {
+            weekday: "short"
+        });
+
+        day.classList.toggle("active-day", dateString === today);
+
+        if (index <= currentDay) {
+            weeklyCompleted += completedCount;
+        }
+    });
+
+    const weeklyRate = weeklyPossible > 0
+        ? Math.round((weeklyCompleted / weeklyPossible) * 100)
+        : 0;
+
+    document.querySelector(
+        ".stats .stat-card:nth-child(3) h2"
+    ).textContent = `${weeklyRate}%`;
 }
 
 renderHabits();
