@@ -12,9 +12,7 @@ const filterButtons = document.querySelectorAll(".filters button");
 
 const STORAGE_KEY = "habitly-habits";
 
-function getToday() {
-    const date = new Date();
-
+function getToday(date = new Date()) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
@@ -100,6 +98,51 @@ function showMessage(message) {
     messageElement.textContent = message;
 }
 
+function calculateCurrentStreak(habit) {
+    const completedDates = habit.completedDates;
+    const date = new Date();
+
+    if (!completedDates.includes(today)) {
+        date.setDate(date.getDate() - 1);
+    }
+
+    let streak = 0;
+
+    while (completedDates.includes(getToday(date))) {
+        streak++;
+        date.setDate(date.getDate() - 1);
+    }
+
+    return streak;
+}
+
+function calculateBestStreak(habit) {
+    const dates = [...new Set(habit.completedDates)].sort();
+
+    let bestStreak = 0;
+    let currentStreak = 0;
+    let previousDate = null;
+
+    dates.forEach(dateString => {
+        const date = new Date(dateString + "T12:00:00");
+
+        if (previousDate) {
+            const difference = Math.round(
+                (date - previousDate) / (1000 * 60 * 60 * 24)
+            );
+
+            currentStreak = difference === 1 ? currentStreak + 1 : 1;
+        } else {
+            currentStreak = 1;
+        }
+
+        bestStreak = Math.max(bestStreak, currentStreak);
+        previousDate = date;
+    });
+
+    return bestStreak;
+}
+
 function renderHabits() {
     const completedCount = habits.filter(habit =>
         habit.completedDates.includes(today)
@@ -142,6 +185,7 @@ function renderHabits() {
 
     habitsGrid.innerHTML = filteredHabits.map(habit => {
         const isCompleted = habit.completedDates.includes(today);
+        const streak = calculateCurrentStreak(habit);
 
         return `
             <article class="habit-card ${isCompleted ? "completed" : ""}">
@@ -152,7 +196,7 @@ function renderHabits() {
 
                     <div>
                         <h3>${escapeHTML(habit.name)}</h3>
-                        <p>🔥 0 day streak</p>
+                        <p>🔥 ${streak} day streak</p>
                     </div>
 
                     <button
@@ -341,21 +385,26 @@ async function fetchQuote() {
 }
 
 function updateStatistics() {
+    const bestStreak = habits.reduce((maximum, habit) => {
+        return Math.max(maximum, calculateBestStreak(habit));
+    }, 0);
+
+    bestStreakElement.textContent = `${bestStreak} days`;
+    
     const weekChart = document.querySelector(".week-chart");
     const days = weekChart.querySelectorAll(".day");
 
     const todayDate = new Date();
-    const currentDay = (todayDate.getDay() + 6) % 7;
 
-    const monday = new Date(todayDate);
-    monday.setDate(todayDate.getDate() - currentDay);
+    const sevenDaysAgo = new Date(todayDate);
+    sevenDaysAgo.setDate(todayDate.getDate() - 6);
 
     let weeklyCompleted = 0;
-    let weeklyPossible = habits.length * (currentDay + 1);
+    let weeklyPossible = habits.length * 7;
 
     days.forEach((day, index) => {
-        const chartDate = new Date(monday);
-        chartDate.setDate(monday.getDate() + index);
+        const chartDate = new Date(sevenDaysAgo);
+        chartDate.setDate(sevenDaysAgo.getDate() + index);
 
         const year = chartDate.getFullYear();
         const month = String(chartDate.getMonth() + 1).padStart(2, "0");
@@ -383,19 +432,14 @@ function updateStatistics() {
         });
 
         day.classList.toggle("active-day", dateString === today);
-
-        if (index <= currentDay) {
-            weeklyCompleted += completedCount;
-        }
+        weeklyCompleted += completedCount;
     });
 
     const weeklyRate = weeklyPossible > 0
         ? Math.round((weeklyCompleted / weeklyPossible) * 100)
         : 0;
 
-    document.querySelector(
-        ".stats .stat-card:nth-child(3) h2"
-    ).textContent = `${weeklyRate}%`;
+    weekRateElement.textContent = `${weeklyRate}%`;
 }
 
 renderHabits();
