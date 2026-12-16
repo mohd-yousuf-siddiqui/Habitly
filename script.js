@@ -29,6 +29,14 @@ dateElement.textContent = new Date().toLocaleDateString("en-US", {
     year: "numeric"
 });
 
+function getHabitCreatedDate(habit) {
+    if (habit.createdAt) {
+        return habit.createdAt;
+    }
+
+    return getToday(new Date(Number(habit.id)));
+}
+
 const themeButton = document.querySelector(".theme-button");
 
 themeButton.addEventListener("click", () => {
@@ -244,6 +252,7 @@ function addHabit(event) {
         id: Date.now().toString(),
         name: name,
         emoji: selectedEmoji,
+        createdAt: today,
         completedDates: []
     };
 
@@ -400,7 +409,7 @@ function updateStatistics() {
     sevenDaysAgo.setDate(todayDate.getDate() - 6);
 
     let weeklyCompleted = 0;
-    let weeklyPossible = habits.length * 7;
+    let weeklyPossible = 0;
 
     days.forEach((day, index) => {
         const chartDate = new Date(sevenDaysAgo);
@@ -412,13 +421,20 @@ function updateStatistics() {
 
         const dateString = `${year}-${month}-${date}`;
 
-        const completedCount = habits.filter(habit =>
+        const eligibleHabits = habits.filter(habit =>
+            getHabitCreatedDate(habit) <= dateString
+        );
+
+        const completedCount = eligibleHabits.filter(habit =>
             habit.completedDates.includes(dateString)
         ).length;
 
-        const percentage = habits.length > 0
-            ? Math.round((completedCount / habits.length) * 100)
+        const percentage = eligibleHabits.length > 0
+            ? Math.round((completedCount / eligibleHabits.length) * 100)
             : 0;
+
+        weeklyPossible += eligibleHabits.length;
+        weeklyCompleted += completedCount;
 
         const percentageLabel = day.querySelector("span");
         const bar = day.querySelector(".bar");
@@ -432,7 +448,6 @@ function updateStatistics() {
         });
 
         day.classList.toggle("active-day", dateString === today);
-        weeklyCompleted += completedCount;
     });
 
     const weeklyRate = weeklyPossible > 0
