@@ -404,16 +404,14 @@ button{
 footer {
     text-align: center;
     margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #1b3c61;
     color: #91b8e8;
     font-size: 12px;
 }
 
 footer p {
     margin-bottom: 14px;
-}
-
-footer a {
-    color: #12d6c1;
 }
 
 .reset-link {
@@ -575,10 +573,7 @@ body.light-theme .empty-state {
 
 body.light-theme footer {
     color: #64748b;
-}
-
-body.light-theme footer a {
-    color: #0d9488;
+    border-top-color: #d5dfeb;
 }
 
 body.light-theme .form-message {
